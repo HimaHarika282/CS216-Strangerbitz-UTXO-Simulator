@@ -1,0 +1,192 @@
+=== Bitcoin Transaction Simulator ===
+Initial UTXOs ( Genesis Block ) :
+- Alice : 50.0 BTC
+- Bob : 30.0 BTC
+- Charlie : 20.0 BTC
+- David : 10.0 BTC
+- Eve : 5.0 BTC
+
+Main Menu :
+1. Create new transaction
+2. View UTXO set
+3. View mempool
+4. Mine block
+5. Run test scenarios
+6. Exit
+
+Enter choice : 1
+Enter sender : Alice
+Available balance : 50.0 BTC
+Enter recipient : Bob
+Enter amount : 10
+
+Creating transaction ...
+Transaction valid ! Fee : 0.001 BTC
+Transaction ID : tx_1769926795_7141
+Transaction added to mempool .
+Mempool now has 1 transactions .
+Main Menu :
+1. Create new transaction
+2. View UTXO set
+3. View mempool
+4. Mine block
+5. Run test scenarios
+6. Exit
+
+Enter choice : 4
+Enter miner name : Siri
+Mining block ...
+Block mined successfully!
+Miner Siri receives 0.001 BTC
+Main Menu :
+1. Create new transaction
+2. View UTXO set
+3. View mempool
+4. Mine block
+5. Run test scenarios
+6. Exit
+
+Enter choice : 1
+Enter sender : Alice
+Available balance : 39.999 BTC
+Enter recipient : Charlie
+Enter amount : 10
+
+Creating transaction ...
+Transaction valid ! Fee : 0.001 BTC
+Transaction ID : tx_1769926851_6995
+Transaction added to mempool .
+Mempool now has 1 transactions .
+Main Menu :
+1. Create new transaction
+2. View UTXO set
+3. View mempool
+4. Mine block
+5. Run test scenarios
+6. Exit
+
+Enter choice : 3
+
+Mempool Transactions:
+tx_1769926851_6995
+Main Menu :
+1. Create new transaction
+2. View UTXO set
+3. View mempool
+4. Mine block
+5. Run test scenarios
+6. Exit
+
+Enter choice : 4
+Enter miner name : Harika
+Mining block ...
+Block mined successfully!
+Miner Harika receives 0.001 BTC
+Main Menu :
+1. Create new transaction
+2. View UTXO set
+3. View mempool
+4. Mine block
+5. Run test scenarios
+6. Exit
+
+Enter choice : 1
+Enter sender : Alice
+Available balance : 29.998 BTC
+Enter recipient : Bob
+Enter amount : 30
+Insufficient funds
+Main Menu :
+1. Create new transaction
+2. View UTXO set
+3. View mempool
+4. Mine block
+5. Run test scenarios
+6. Exit
+
+Enter choice : 2
+
+Current UTXO Set:
+('genesis', 1) -> {'amount': 30.0, 'owner': 'Bob'}
+('genesis', 2) -> {'amount': 20.0, 'owner': 'Charlie'}
+('genesis', 3) -> {'amount': 10.0, 'owner': 'David'}
+('genesis', 4) -> {'amount': 5.0, 'owner': 'Eve'}
+('tx_1769926795_7141', 0) -> {'amount': 10.0, 'owner': 'Bob'}
+('coinbase_1769926817_9085', 0) -> {'amount': 0.001, 'owner': 'Siri'}
+('tx_1769926851_6995', 0) -> {'amount': 10.0, 'owner': 'Charlie'}
+('tx_1769926851_6995', 1) -> {'amount': 29.998, 'owner': 'Alice'}
+('coinbase_1769926873_3859', 0) -> {'amount': 0.001, 'owner': 'Harika'}
+Main Menu :
+1. Create new transaction
+2. View UTXO set
+3. View mempool
+4. Mine block
+5. Run test scenarios
+6. Exit
+
+Enter choice : 1
+Enter sender : Bob
+Available balance : 40.0 BTC
+Enter recipient : Alice
+Enter amount : 20
+
+Creating transaction ...
+Transaction valid ! Fee : 0.001 BTC
+Transaction ID : tx_1769926996_1071
+Transaction added to mempool .
+Mempool now has 1 transactions .
+Main Menu :
+1. Create new transaction
+2. View UTXO set
+3. View mempool
+4. Mine block
+5. Run test scenarios
+6. Exit
+
+Enter choice : 5
+
+Select test scenario :
+1. Run ALL mandatory tests
+2. Double-spend test only
+
+Enter choice : 1
+Running test ...
+
+
+Test 1: Basic Valid Transaction
+PASS - Transaction added to mempool
+
+Test 3: Double Spend in Same Transaction
+PASS - Double spend inside same transaction
+
+Test 4: Mempool Double Spend
+(True, 'Transaction added to mempool')
+(False, "UTXO ('genesis', 0) already spent in mempool")
+
+Test 5: Insufficient Funds
+PASS - Insufficient funds
+
+Test 6: Negative Amount
+PASS - Negative output not allowed
+
+Test 7: Zero Fee Transaction
+PASS - Transaction added to mempool
+
+Test 8: Race Attack (First Seen Rule)
+Low fee: (True, 'Transaction added to mempool')
+High fee: (False, "UTXO ('genesis', 0) already spent in mempool")
+
+Test 9: Complete Mining Flow
+Block mined successfully!
+Miner Miner1 receives 0.001 BTC
+Miner balance: 0.001
+Main Menu :
+1. Create new transaction
+2. View UTXO set
+3. View mempool
+4. Mine block
+5. Run test scenarios
+6. Exit
+
+Enter choice : 6
+Exiting...
